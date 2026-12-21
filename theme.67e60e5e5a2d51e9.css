@@ -68,7 +68,7 @@ footer{border-top:1px solid #d4af3740;color:var(--muted)}
 .home-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--glow),0 14px 30px #0009}
 .home-card .art{position:relative;height:150px;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:12px;background:var(--art,linear-gradient(#24324e,#111a2a))}
 .home-card .art img{height:56px;width:56px}
-.home-card .art img.big{height:auto!important;width:23%;max-height:132px;object-fit:contain;object-position:bottom;image-rendering:auto}
+.home-card .art img.big{height:auto!important;width:24%;object-fit:contain;object-position:bottom;image-rendering:auto}
 .home-card .body{padding:14px 16px 16px;border-top:1px solid var(--gold-d)}
 .home-card strong{display:block;font-size:19px;color:var(--gold-l)}
 .home-card span{color:var(--ink-2);font-size:14px}
@@ -89,7 +89,7 @@ footer{border-top:1px solid #d4af3740;color:var(--muted)}
 .boss-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:14px 0}
 .boss-card{border:1px solid var(--c,#d4af37);border-radius:14px;overflow:hidden;background:#141d2e;box-shadow:0 0 0 1px #0006,0 0 22px color-mix(in srgb,var(--c) 22%,transparent)}
 .boss-card .portrait{height:190px;display:flex;justify-content:center;align-items:flex-end;background:radial-gradient(70% 90% at 50% 100%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%),linear-gradient(#0e1524,#182238)}
-.boss-card .portrait img{height:180px;width:auto}
+.boss-card .portrait img{height:180px;width:auto;max-width:100%;object-fit:contain;object-position:bottom}
 .boss-card .info{padding:12px 14px;border-top:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
 .boss-card .stage{font-size:12px;font-weight:900;color:var(--c);letter-spacing:.08em}
 .boss-card h3{margin:2px 0;color:#fff3d6;font-size:20px}
