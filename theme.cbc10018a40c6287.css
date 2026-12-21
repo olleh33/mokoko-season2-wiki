@@ -68,7 +68,7 @@ footer{border-top:1px solid #d4af3740;color:var(--muted)}
 .home-card:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:var(--glow),0 14px 30px #0009}
 .home-card .art{position:relative;height:150px;display:flex;align-items:flex-end;justify-content:center;gap:10px;padding:12px;background:var(--art,linear-gradient(#24324e,#111a2a))}
 .home-card .art img{height:56px;width:56px}
-.home-card .art img.big{height:auto!important;max-height:132px;max-width:23%;object-fit:contain;object-position:bottom;image-rendering:auto}
+.home-card .art img.big{height:auto!important;width:23%;max-height:132px;object-fit:contain;object-position:bottom;image-rendering:auto}
 .home-card .body{padding:14px 16px 16px;border-top:1px solid var(--gold-d)}
 .home-card strong{display:block;font-size:19px;color:var(--gold-l)}
 .home-card span{color:var(--ink-2);font-size:14px}
