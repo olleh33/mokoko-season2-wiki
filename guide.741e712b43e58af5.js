@@ -13,6 +13,7 @@ $('#toTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 $('.skip').onclick=e=>{e.preventDefault();$('#content').focus();$('#content').scrollIntoView({behavior:'instant'});};
 function block(b){
  const IC=k=>`assets/icons/${k}.png`;
+ if(b.photo)return `<figure class="gear-photo"><img src="assets/gear/${b.photo}.png?v=${revision}" alt="${esc(b.caption||'')}" loading="lazy">${b.caption?`<figcaption>${esc(b.caption)}</figcaption>`:''}</figure>`;
  if(b.iconRow)return `<div class="icon-row">${b.iconRow.map(x=>`<div class="icon-chip"><img src="${IC(x.icon)}" alt="" loading="lazy"><div><b>${esc(x.name)}</b>${x.note?`<small>${esc(x.note)}</small>`:''}</div></div>`).join('')}</div>`;
  if(b.legend)return `<div class="legend">${b.legend.map(x=>`<span class="badge ${x.c}">${esc(x.t)}</span>`).join('')}</div>`;
  if(b.bosses)return `<div class="boss-grid">${b.bosses.map(x=>`<article class="boss-card" style="--c:${x.color}"><div class="portrait"><img src="assets/boss/${x.img}.png?v=${revision}" alt="${esc(x.name)}" loading="lazy"></div><div class="info"><div class="stage">${esc(x.stage)}</div><h3>${esc(x.name)}</h3><div class="title">[${esc(x.title)}]</div><div class="arena">${esc(x.arena)}</div><div class="hp">${esc(x.hp)}</div><div class="legend">${(x.badges||[]).map(t=>`<span class="badge ${t[0]}">${esc(t[1])}</span>`).join('')}</div><div class="boss-drops">${x.drops.map(d=>`<span><img src="${IC(d.icon)}" alt="">${esc(d.name)}</span>`).join('')}</div></div></article>`).join('')}</div>`;

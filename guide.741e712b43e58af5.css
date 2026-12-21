@@ -173,3 +173,5 @@ footer a{margin-left:auto;color:var(--brand-2);font-weight:700}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
 .hero-items img{image-rendering:pixelated}
+
+.gear-photo{margin:14px 0;background:#162030;border:1px solid #D4AF37;border-radius:8px;padding:8px;text-align:center}.gear-photo img{max-width:100%;height:auto;image-rendering:pixelated;border-radius:4px}.gear-photo figcaption{color:#cfd8e3;font-size:.9em;margin-top:6px}
