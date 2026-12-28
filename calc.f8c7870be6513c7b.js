@@ -33,6 +33,10 @@ C.dish=(G,o)=>{ // o: dish, n(인분), pct(요리 시세), ingPct(재료 시세)
  const make=1+Math.min(G.cook.luckCap,o.extra||0)/100,keep=Math.min(G.cook.luckCap,o.save||0)/100;
  const sec=Math.max(1,Math.floor(d.sec*(100-Math.min(G.cook.fastCap,o.fast||0))/100)),st=o.stations||1;
  const rev=one*make*bn,cost=sale*bn*(1-keep),net=rev-cost;return {raw,base,one,sale,rev,cost,net,sec,perHour:net*3600/(sec+(o.hand??3))*st,total:net*(o.n||1)};};
+/* ---- 서버 기록 ---- 정식 서버에서 잰 한 시간 평균 개수(sync/rates.py)에 지금 판매가를 곱함 */
+C.real=(G,rows,o)=>{const I=C.index(G),b=(100+(o.bonus||0))/100,u=i=>C.unit(I[i].sell,o.pct),R={};for(const k of ['ore','log','fish']){const r=rows[k];if(!r)continue;let rev=0,cost=0,top='',best=-1;for(const [i,n] of Object.entries(r.items)){if(!I[i]||!I[i].sell)continue;rev+=u(i)*n;if(u(i)*n>best){best=u(i)*n;top=i;}}for(const [i,n] of Object.entries(r.bait||{})){const x=G.baits.find(y=>y.id===i);if(x)cost+=x.price*n;}R[k]={rev:rev*b,cost,net:rev*b-cost,n:r.n,h:r.h,top};}
+ if(rows.farm){const r=rows.farm;let a=0,top='',best=-1;for(const [i,w] of Object.entries(r.mix)){if(!G.crops.some(c=>c.id===i))continue;a+=w*C.farm(G,{crop:i,pots:1,pct:o.pct}).avg;if(w>best){best=w;top=i;}}const rev=a*r.n*b;R.farm={rev,cost:r.seed,net:rev-r.seed,n:r.n,h:r.h,top};}
+ if(rows.cook){const r=rows.cook,rev=r.rev*o.pct/100*b,cost=r.cost*o.pct/100;R.cook={rev,cost,net:rev-cost,n:r.n,h:r.h,top:r.top};}return R;};
 /* 가진 재료로 만들 수 있는 수: 여러 요리를 고르면 재료를 나눠 쓴다. need key 별로 맞는 재료 중 싼 것부터 */
 C.plan=(G,have,wants)=>{ // have {id:n}, wants [{dish,n}]
  const left={...have},out=[];
