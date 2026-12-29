@@ -6,13 +6,13 @@ C.unit=(base,pct)=>Math.max(1,Math.floor(base*pct/100));
 C.sale=(base,pct,n,bonus=0)=>{const p=C.unit(base,pct)*n;return bonus>0?Math.round(p*(100+bonus)/100):p;};
 /* ---- 농사 ---- */
 C.stars=(G,goldOpt=0)=>{const q=G.quality;return {n:q.normal/100,s:q.silver/100,g:q.gold/100,mut:goldOpt/100};};
-C.farm=(G,o)=>{ // o: crop, pots, pct, yield(평균), yieldOpt, goldOpt, bonus, quality(bool), seedFree(%), work(초), online
+C.farm=(G,o)=>{ // o: crop, pots, pct, yield(평균), yieldOpt, goldOpt, bonus, quality(bool), work(초), online
  const c=G.crops.find(x=>x.id===o.crop),q=C.stars(G,o.goldOpt||0),base=o.yield??(c.yMin+c.yMax)/2,per=base*(1+(o.yieldOpt||0)/100),n=per*o.pots;
  const u=C.unit(c.price,o.pct),us=C.unit(c.silver,o.pct),ug=C.unit(c.gold,o.pct);
  let avg=o.quality===false?u:q.n*u+q.s*us+q.g*ug; let rev=avg*n;
  if(o.quality!==false&&q.mut)rev+=q.mut*o.pots*(q.n/(q.n+q.s)*(ug-u)+q.s/(q.n+q.s)*(ug-us)); // 수확 1번마다 1개가 금별로
  rev=rev*(100+(o.bonus||0))/100;
- const seed=c.seed*o.pots*(1-(o.seedFree||0)/100),net=rev-seed,min=c.min+(o.work||0)/60;
+ const seed=c.seed*o.pots,net=rev-seed,min=c.min+(o.work||0)/60;
  return {items:n,unit:u,avg,rev,seed,net,min,perHour:net*60/min,water:Math.ceil(c.min*60/G.water.secPer)};};
 /* ---- 낚시 ---- 서버의 입질 시간(G.fishWait) 평균, 드묾·희귀 가중치에 미끼·옵션 */
 C.fish=(G,o)=>{ // o: bait(id), rare(%), wait(%), extra(%), keep(%), pct, bonus, react(초)
