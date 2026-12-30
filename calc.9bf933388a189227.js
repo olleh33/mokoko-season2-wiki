@@ -29,7 +29,7 @@ C.options=(G,key)=>{ // 재료 키에 넣을 수 있는 물건과 값
 C.index=G=>G._ix||(G._ix=Object.fromEntries(G.items.map(i=>[i.id,i])));
 C.dish=(G,o)=>{ // o: dish, n(인분), pct(요리 시세), ingPct(재료 시세), bonus, fast(도구 단계 단축+옵션), extra(대성공), save(절약), price(판매가 옵션), picks{key:id}, stations
  const d=G.dishes.find(x=>x.id===o.dish);let raw=0,sale=0;for(const k of d.need){const op=C.options(G,k.key),p=op.find(x=>x.i===(o.picks||{})[k.key])||op.reduce((a,b)=>a.price<=b.price?a:b);raw+=p.price*k.n;sale+=C.unit(p.price,o.ingPct??100)*k.n;}
- const base=Math.max(1,Math.round(raw*d.mult*(100+(o.price||0))/100)),one=C.unit(base,o.pct??100),bn=(100+(o.bonus||0))/100;
+ const val=d.plus?raw+Math.min(d.top,Math.floor(raw*d.plus/100)):raw*d.mult,base=Math.max(1,Math.round(val*(100+(o.price||0))/100)),one=C.unit(base,o.pct??100),bn=(100+(o.bonus||0))/100;
  const make=1+Math.min(G.cook.luckCap,o.extra||0)/100,keep=Math.min(G.cook.luckCap,o.save||0)/100;
  const sec=Math.max(1,Math.floor(d.sec*(100-Math.min(G.cook.fastCap,o.fast||0))/100)),st=o.stations||1;
  const rev=one*make*bn,cost=sale*bn*(1-keep),net=rev-cost;return {raw,base,one,sale,rev,cost,net,sec,perHour:net*3600/(sec+(o.hand??3))*st,total:net*(o.n||1)};};
