@@ -24,8 +24,8 @@ C.fish=(G,o)=>{ // o: bait(id), rare(%), wait(%), extra(%), keep(%), pct, bonus,
 /* ---- 요리 ---- */
 C.options=(G,key)=>{ // 재료 키에 넣을 수 있는 물건과 값
  const I=C.index(G),crop=new Set(G.crops.map(c=>c.id));
- const d=G.dishes.flatMap(x=>x.need).find(n=>n.key===key);if(d&&d.any)return d.any.map(i=>{const b=i.replace('_golden_star','');return{i,name:I[b].name+(i!==b?' (금별)':''),price:i!==b?I[b].stars[1]:I[b].sell};});
- return crop.has(key)?[{i:key,name:I[key].name,price:I[key].sell},{i:key+'_silver_star',name:I[key].name+' (은별)',price:I[key].stars[0]},{i:key+'_golden_star',name:I[key].name+' (금별)',price:I[key].stars[1]}]:[];};
+ const d=G.dishes.flatMap(x=>x.need).find(n=>n.key===key);if(d&&d.any)return d.any.map(i=>{const b=i.replace('_golden_star','');return{i,name:I[b].name.replace('(동별)',i!==b?'':'(동별)')+(i!==b?' (금별)':''),price:i!==b?I[b].stars[1]:I[b].sell};});
+ return crop.has(key)?[{i:key,name:I[key].name,price:I[key].sell},{i:key+'_silver_star',name:I[key].name.replace('(동별)','')+' (은별)',price:I[key].stars[0]},{i:key+'_golden_star',name:I[key].name.replace('(동별)','')+' (금별)',price:I[key].stars[1]}]:[];};
 C.index=G=>G._ix||(G._ix=Object.fromEntries(G.items.map(i=>[i.id,i])));
 C.dish=(G,o)=>{ // o: dish, n(인분), pct(요리 시세), ingPct(재료 시세), bonus, fast(도구 단계 단축+옵션), extra(대성공), save(절약), price(판매가 옵션), picks{key:id}, stations
  const d=G.dishes.find(x=>x.id===o.dish);let raw=0,sale=0;for(const k of d.need){const op=C.options(G,k.key),p=op.find(x=>x.i===(o.picks||{})[k.key])||op.reduce((a,b)=>a.price<=b.price?a:b);raw+=p.price*k.n;sale+=C.unit(p.price,o.ingPct??100)*k.n;}
