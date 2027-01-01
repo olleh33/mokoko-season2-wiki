@@ -32,7 +32,7 @@ const mkState=m=>!m?'<b class="st off">미연동</b> 시세를 아직 받아온 
 /* ---------- 홈 ---------- */
 APPS.home=el=>{const m=G.meta||{},r=releases[0],R=G.raid;
  const Q=[['어디서 얻지?','아이템 이름으로 얻는 곳과 쓰는 곳 찾기','items','codex'],['팔까, 요리할까?','재료값과 요리값을 비교해 이득 계산','calc-cook','bowl'],['다음 장비까지 얼마나 남았지?','필요한 재료 · 골드 · 강화 비용 계산','calc-gear','hammer'],['뭐부터 하지?','접속부터 첫 레이드까지 체크리스트','roadmap','quest']];
- const K=[['start','시작 가이드','튜토리얼 · 내 섬 · 첫 장비',['island','pickaxe','seed'],'a1'],['growth','장비 성장표',`견습 → 심연군주 · 강화 최대 +${G.enh.max}`,['wpn_sword','enh_stone','protect_adv'],'a3']];
+ const K=[['start','시작 가이드','튜토리얼 · 내 섬 · 첫 장비',['island','pickaxe','seed'],'a1'],['growth','장비 성장표',`견습 → 월영기사 · 강화 최대 +${G.enh.max}`,['wpn_sword','enh_stone','protect_adv'],'a3']];
  el.innerHTML=`<div class="hero"><small>시즌 2 · 공식 위키</small><h1>하늘 섬에서 시작해<br>군단장까지.</h1><p>무엇이 궁금한가요?</p><div class="ask">${Q.map(([t,s,u,i])=>`<a href="#${u}">${ic(i)}<span><b>${t}</b><small>${s}</small></span></a>`).join('')}</div></div>
  ${r?`<a class="news" href="#updates"><b>최근 업데이트</b><span>${esc(r.date)} · ${esc(r.title)}</span><em>자세히 →</em></a>`:''}
  <section class="section"><h2>접속하기 전에</h2><div class="facts"><div><b>게임 버전</b>Java Edition 1.21.11<small>모드는 필요 없어요</small></div><div><b>접속 주소</b>미정<small>공개가 정해지면 여기에 적어요</small></div><div><b>리소스팩</b>접속할 때 "예"<small>그림이 깨지면 F3 + T</small></div><div><b>스킬 모드 키</b>기본 F · V로 바꾸기 추천<small>설정 → 조작 → "다른 손과 아이템 바꾸기"</small></div></div><div class="links"><a href="#install">접속과 리소스팩</a><a href="#start/s-3">화면과 키</a><a href="#faq">자주 묻는 질문</a></div></section>
